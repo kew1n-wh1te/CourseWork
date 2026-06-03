@@ -1,0 +1,47 @@
+@page "/"
+@inject ILibraryService LibraryService
+
+<PageTitle>Школьная библиотека</PageTitle>
+
+<div class="page home-page">
+    <header class="page-header">
+        <div>
+            <p class="page-kicker">Панель управления</p>
+            <h1>Информационная система школьной библиотеки</h1>
+            <p class="lead">Приложение помогает учитывать книги, читателей и активные выдачи в школьной библиотеке.</p>
+        </div>
+    </header>
+
+    @if (stats is null)
+    {
+        <p class="empty-state">Загрузка статистики...</p>
+    }
+    else
+    {
+        <div class="cards">
+            <div class="card"><strong>@stats.TotalBooks</strong><span>книг в каталоге</span></div>
+            <div class="card"><strong>@stats.AvailableCopies</strong><span>доступных экземпляров</span></div>
+            <div class="card"><strong>@stats.TotalReaders</strong><span>читателей</span></div>
+            <div class="card"><strong>@stats.ActiveLoans</strong><span>активных выдач</span></div>
+        </div>
+    }
+
+    <section class="panel">
+        <h2>Возможности системы</h2>
+        <ul class="feature-list">
+            <li>Ведение каталога школьных книг</li>
+            <li>Регистрация учеников-читателей</li>
+            <li>Оформление выдачи книги ученику</li>
+            <li>Контроль возврата и доступных экземпляров</li>
+        </ul>
+    </section>
+</div>
+
+@code {
+    private LibraryStats? stats;
+
+    protected override async Task OnInitializedAsync()
+    {
+        stats = await LibraryService.GetStatsAsync();
+    }
+}

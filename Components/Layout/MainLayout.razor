@@ -1,0 +1,16 @@
+@inherits LayoutComponentBase
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">Библиотека школы</div>
+        <nav>
+            <NavLink href="" Match="NavLinkMatch.All">Обзор</NavLink>
+            <NavLink href="books">Каталог</NavLink>
+            <NavLink href="readers">Ученики</NavLink>
+            <NavLink href="loans">Выдачи</NavLink>
+        </nav>
+    </aside>
+    <main class="content">
+        @Body
+    </main>
+</div>
